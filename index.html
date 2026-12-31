@@ -86,6 +86,22 @@ main{width:min(100%,900px);margin:auto;padding:20px 16px 34px}
 .lesson-byline{font-size:12px;color:#cbbd9e}
 .lesson-body{max-width:760px;margin:auto;padding:22px 19px}
 .lesson-lead{font-size:15px;line-height:2.05;border-left:3px solid #b49662;padding:3px 0 3px 14px;margin:0 0 24px}
+.lesson-visual{margin:20px 0 26px;padding:15px 12px 13px;background:linear-gradient(145deg,#e8e1d3,#f8f5ed);border:1px solid #d2c3a5;box-shadow:inset 0 0 0 4px #f5f0e6}
+.lesson-visual-label{font:600 10px "Cormorant Garamond",serif;letter-spacing:.2em;color:#8b7044;margin:0 0 10px}
+.lesson-visual h3{font-size:13px;font-weight:600;margin:0 0 12px;color:#3a3429}
+.visual-flow{display:grid;grid-template-columns:1fr 22px 1fr 22px 1fr;align-items:center;gap:3px}
+.visual-node{min-width:0;min-height:82px;padding:9px 5px;background:#fbf9f4;border:1px solid #cbbd9e;text-align:center;display:flex;flex-direction:column;justify-content:center;gap:6px}
+.visual-node b{font-size:12px;color:#51432d}.visual-node span{font-size:10px;line-height:1.55;color:#706957}
+.visual-arrow{text-align:center;color:#9c7b48;font-size:18px}
+.visual-caption{font-size:10px;line-height:1.7;color:#756e60;margin:10px 2px 0}
+.visual-orbit{height:116px;position:relative;display:flex;align-items:center;justify-content:center}
+.visual-orbit:before,.visual-orbit:after{content:"";position:absolute;border:1px solid #9b865e;border-radius:50%;width:170px;height:68px;transform:rotate(-22deg)}
+.visual-orbit:after{transform:rotate(22deg)}
+.visual-core{z-index:1;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:#243c50;color:#f2dfb7;font-size:12px;border:3px solid #d4bd8d}
+.visual-dot{position:absolute;width:11px;height:11px;border-radius:50%;background:#b28d52;box-shadow:0 0 0 4px #b28d5222}
+.visual-dot.d1{top:12px;left:22%}.visual-dot.d2{right:17%;top:48px}.visual-dot.d3{bottom:8px;left:33%}
+@media(max-width:360px){.visual-flow{grid-template-columns:1fr 15px 1fr 15px 1fr}.visual-node{min-height:88px;padding:7px 3px}.visual-node b{font-size:11px}.visual-node span{font-size:9px}}
+
 .lesson-body h2{font-size:18px;font-weight:600;border-bottom:1px solid #b49662;padding-bottom:8px;margin:27px 0 12px}
 .lesson-body p{font-size:14px;line-height:2.05;margin:10px 0}
 .lesson-note{background:#e9e0ce;border:1px solid #d9c9a8;padding:14px;margin:18px 0;font-size:13px;line-height:1.9}
@@ -143,7 +159,7 @@ main{width:min(100%,900px);margin:auto;padding:20px 16px 34px}
 
 <section class="lesson-modal" id="lesson-modal" aria-modal="true" role="dialog" aria-labelledby="lesson-title">
  <header class="lesson-top"><button class="lesson-back" onclick="closeLesson()">‹ 書架へ戻る</button><div class="lesson-kicker">MIO LIBRARY　/　LECTURE</div><h1 class="lesson-title" id="lesson-title"></h1><div class="lesson-byline" id="lesson-byline">白石 澪　・　約7分</div></header>
- <article class="lesson-body"><p class="lesson-lead" id="lesson-lead"></p><div id="lesson-content"></div><section class="lesson-quiz"><h2>理解を確かめる</h2><p id="quiz-question"></p><div id="quiz-options"></div><div class="lesson-answer" id="quiz-answer"></div></section></article>
+ <article class="lesson-body"><p class="lesson-lead" id="lesson-lead"></p><div id="lesson-visual"></div><div id="lesson-content"></div><section class="lesson-quiz"><h2>理解を確かめる</h2><p id="quiz-question"></p><div id="quiz-options"></div><div class="lesson-answer" id="quiz-answer"></div></section></article>
 </section>
 
 <nav class="bottom-nav" aria-label="メインナビゲーション">
@@ -205,11 +221,26 @@ const lessonData = {
  ['5｜探査の意義をどう考える？','宇宙探査には大きな費用、危険、環境への配慮など、検討すべき課題があります。科学的成果や技術革新への期待だけでなく、限られた社会資源をどう配分するかという問いもあります。宇宙を目指す理由は一つではなく、何を価値と考えるかによって評価も変わります。'+'宇宙探査の成果は、すぐに生活へ役立つものばかりではありません。基礎科学の価値は、未知の自然法則を明らかにし、将来の技術や考え方の土台をつくる点にもあります。一方で、費用や環境負荷、宇宙空間の利用ルールをどう考えるかという課題もあり、社会全体で議論する必要があります。']
  ],quiz:[{question:"古代の天体観測が役立ったことは？",options:["暦や季節の把握","海水の淡水化","地震の完全な予知"],correct:"A",explanation:"太陽や星の動きは暦や農作業の時期を知る手がかりになりました。"},{question:"分光器で天体の光を調べると何がわかる？",options:["元素や温度など","天体の内部を直接触った感触","地表の住所"],correct:"A",explanation:"光の波長の特徴から元素や温度、運動などを推定できます。"},{question:"人工衛星の利用例として適切なのは？",options:["測位や気象観測","地球の自転を止める","地上の天候を必ず晴れにする"],correct:"A",explanation:"衛星は測位、通信、気象観測、災害監視などに使われます。"},{question:"衛星による地球観測の強みは？",options:["広域を繰り返し観測できる","すべての対象を常に高解像度で見られる","地上観測が一切不要になる"],correct:"A",explanation:"同じ地域の変化を広域かつ継続的に記録できますが、解像度などの限界もあります。"},{question:"宇宙探査を評価するときに考えるべき点は？",options:["科学的価値と費用・環境など複数の面","費用だけ","夢だけ"],correct:"A",explanation:"探査には科学・社会的意義と費用や環境面の課題の両方があります。"}],note:'宇宙開発を「夢があるから」または「費用がかかるから」と単純化せず、科学的価値、社会への応用、国際関係、倫理の複数の観点から考えてみましょう。',q:'人工衛星が地球観測に役立つ理由は？',opts:['広い範囲を継続的に観測できる','地上のすべてを常に鮮明に見られる','天候の影響を一切受けない'],a:'正解は「広い範囲を継続的に観測できる」です。搭載するセンサーや軌道によって、気象、海洋、地表など得意な観測対象が異なります。'}
 };
+const lessonVisuals = {
+ '電気の正体を探る':{heading:'電子の移動で起きること',nodes:[['接触・分離','物体どうしが触れて離れる'],['電子の移動','一方から他方へ移る'],['電荷の偏り','正・負に帯電する']],caption:'電子が移動しても、電荷が無から生まれるわけではありません。'},
+ '海の細道が世界経済を動かす':{heading:'海上交通が世界をつなぐ',nodes:[['産地','資源・製品を生産'],['海上輸送','狭い海峡を通過'],['市場','世界各地へ届ける']],caption:'海峡や運河は、遠く離れた生産地と消費地を結ぶ要所です。'},
+ '都市はなぜ生まれたのか':{heading:'定住から都市への変化',nodes:[['農耕・定住','食料を安定して生産'],['余剰の蓄積','分業と交換が進む'],['都市の形成','行政・交易が集中']],caption:'食料生産の安定が、専門職や制度を支える条件の一つになりました。'},
+ '筋トレで何が起きているのか':{heading:'トレーニングと身体の適応',nodes:[['運動刺激','筋肉・神経に負荷'],['回復','栄養と休養'],['適応','次の刺激に備える']],caption:'筋力向上には、刺激だけでなく回復の時間も必要です。'},
+ 'たんぱく質の本当のはたらき':{heading:'食事から身体の材料へ',nodes:[['食事','たんぱく質を摂取'],['消化・吸収','アミノ酸などに分解'],['再構成','身体で必要な形へ']],caption:'食べたたんぱく質が、そのまま筋肉になるわけではありません。'},
+ '人はなぜ宇宙を目指すのか':{heading:'宇宙探査がもたらす視点',nodes:[['観測','光や電波を調べる'],['探査','天体や環境を調べる'],['理解','宇宙と地球を考える']],caption:'宇宙を知ることは、地球環境や人間社会を見直すことにもつながります。'},
+ '原子の世界をのぞく':{heading:'原子をつくる粒子',nodes:[['原子核','陽子・中性子'],['電子','負の電荷を持つ'],['原子','全体では中性にも']],caption:'原子の性質は、内部の粒子の種類や配置と深く関係しています。'}
+};
+function renderLessonVisual(title){
+ const v=lessonVisuals[title];const host=document.getElementById('lesson-visual');
+ if(!v){host.innerHTML='';return;}
+ host.innerHTML='<section class="lesson-visual" aria-label="講座の概念図"><div class="lesson-visual-label">VISUAL GUIDE / 図解</div><h3>'+v.heading+'</h3><div class="visual-flow">'+v.nodes.map((n,i)=>'<div class="visual-node"><b>'+n[0]+'</b><span>'+n[1]+'</span></div>'+(i<2?'<div class="visual-arrow">›</div>':'')).join('')+'</div><p class="visual-caption">'+v.caption+'</p></section>';
+}
 function openLesson(title){
  const d=lessonData[title]; if(!d){return;}
  document.getElementById('lesson-title').textContent=title;
  document.getElementById('lesson-byline').textContent=d.category+'　・　約8分';
  document.getElementById('lesson-lead').textContent=d.lead;
+ renderLessonVisual(title);
  const host=document.getElementById('lesson-content');host.innerHTML='';
  d.sections.forEach(s=>{const h=document.createElement('h2');h.textContent=s[0];const p=document.createElement('p');p.textContent=s[1];host.append(h,p);});
  const note=document.createElement('div');note.className='lesson-note';note.textContent='覚えておきたいこと｜'+d.note;host.append(note);
