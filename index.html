@@ -1,650 +1,153 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#101d32">
+<meta name="theme-color" content="#101827">
 <title>ミオ図書館 | MIO LIBRARY</title>
-
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Cormorant+Garamond:wght@500;600;700&display=swap');
-
-:root {
-  --navy:#101d32;
-  --gold:#b18a4c;
-  --gold-light:#d8bd85;
-  --paper:#f4efe4;
-  --ink:#28251f;
-  --muted:#817867;
-  --line:#d6c8ae;
-}
-
-* { box-sizing:border-box; }
-
-html {
-  width:100%;
-  overflow-x:hidden;
-  scroll-behavior:smooth;
-}
-
-body {
-  margin:0;
-  width:100%;
-  max-width:100%;
-  overflow-x:hidden;
-  background:var(--paper);
-  color:var(--ink);
-  font-family:"Noto Serif JP",serif;
-}
-
-button { font:inherit; cursor:pointer; }
-
-.header {
-  min-height:185px;
-  padding:24px 20px 30px;
-  text-align:center;
-  color:#f6edda;
-  background:
-    linear-gradient(90deg,rgba(10,20,35,.92),rgba(10,20,35,.68)),
-    repeating-linear-gradient(90deg,#342a20 0 3px,#211c19 3px 8px);
-  border-bottom:4px solid var(--gold);
-  position:relative;
-}
-
-.header::before,.header::after {
-  content:"✦";
-  color:var(--gold-light);
-  position:absolute;
-  top:90px;
-  font-size:19px;
-}
-.header::before { left:12%; }
-.header::after { right:12%; }
-
-.logo-icon { font-size:30px;color:var(--gold-light); }
-.logo-en {
-  font-family:"Cormorant Garamond",serif;
-  letter-spacing:6px;
-  font-size:15px;
-  margin-top:7px;
-}
-.logo-jp {
-  font-size:clamp(30px,8vw,43px);
-  letter-spacing:7px;
-  margin:4px 0;
-}
-.tagline {
-  font-size:12px;
-  letter-spacing:3px;
-  color:#e1d1b2;
-}
-
-main {
-  width:100%;
-  max-width:850px;
-  min-width:0;
-  margin:auto;
-  padding:18px 16px 35px;
-}
-
-.hero {
-  background:
-    radial-gradient(circle at 76% 40%,rgba(210,170,100,.2),transparent 27%),
-    linear-gradient(120deg,#101d32,#243650 70%,#17243a);
-  color:#f8f0df;
-  border:3px double var(--gold-light);
-  border-radius:13px;
-  padding:23px 20px;
-  position:relative;
-  overflow:hidden;
-  box-shadow:0 5px 14px #352b1b22;
-}
-.hero::after {
-  content:"✧";
-  position:absolute;
-  right:12px;
-  top:38px;
-  font-size:130px;
-  color:#d8bd85;
-  opacity:.13;
-  pointer-events:none;
-}
-.ribbon {
-  display:inline-block;
-  background:var(--gold-light);
-  color:#302719;
-  padding:5px 16px;
-  font-size:12px;
-  letter-spacing:2px;
-  margin-bottom:14px;
-}
-.hero h1 {
-  font-size:clamp(25px,6vw,37px);
-  line-height:1.5;
-  margin:0;
-  font-weight:600;
-  letter-spacing:2px;
-  position:relative;
-  z-index:1;
-}
-.hero-sub {
-  font-size:15px;
-  color:#e3d3b7;
-  margin:2px 0 17px;
-}
-.hero-desc {
-  font-size:13px;
-  line-height:2;
-  color:#e8dfcf;
-  max-width:440px;
-  position:relative;
-  z-index:1;
-}
-.hero-bottom {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:12px;
-  margin-top:20px;
-  flex-wrap:wrap;
-  position:relative;
-  z-index:1;
-}
-.duration { font-size:12px;color:#e2c78e; }
-.read-button {
-  border:1px solid #e6ca8d;
-  border-radius:7px;
-  background:linear-gradient(#e5ca91,#b38a4a);
-  color:#241d13;
-  padding:12px 17px;
-  font-weight:700;
-  font-size:14px;
-}
-
-.progress-panel {
-  margin-top:20px;
-  padding:17px 14px;
-  border:1px solid var(--line);
-  border-radius:9px;
-  background:#faf7ef;
-  display:grid;
-  grid-template-columns:1.5fr 1fr 1fr;
-  gap:10px;
-  box-shadow:0 3px 8px #342b1b0d;
-}
-.progress-main {
-  display:flex;
-  gap:10px;
-  align-items:center;
-  min-width:0;
-}
-.progress-icon { font-size:27px;color:var(--gold); }
-.progress-title { font-size:15px;font-weight:600; }
-.progress-track {
-  height:7px;
-  border-radius:20px;
-  background:#ded8ce;
-  margin:8px 0 5px;
-  overflow:hidden;
-}
-.progress-fill {
-  height:100%;
-  width:12%;
-  background:linear-gradient(90deg,#a77b38,#d5b36d);
-  border-radius:20px;
-}
-.progress-caption {
-  font-size:11px;
-  color:var(--muted);
-  white-space:nowrap;
-}
-.stat {
-  border-left:1px solid var(--line);
-  text-align:center;
-  padding:4px 0;
-  min-width:0;
-}
-.stat-label { font-size:11px;color:var(--muted); }
-.stat-number {
-  font-family:"Cormorant Garamond",serif;
-  font-size:29px;
-  color:#3b3020;
-  margin-top:2px;
-}
-
-.section {
-  margin-top:29px;
-  width:100%;
-  min-width:0;
-  scroll-margin-top:15px;
-}
-.section-heading {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:8px;
-  border-bottom:1px solid var(--gold);
-  padding-bottom:9px;
-  margin-bottom:14px;
-  min-width:0;
-}
-.section-heading h2 {
-  font-size:20px;
-  margin:0;
-  letter-spacing:1px;
-  min-width:0;
-  overflow-wrap:anywhere;
-}
-.section-heading span {
-  color:var(--muted);
-  font-size:11px;
-  white-space:nowrap;
-  cursor:pointer;
-}
-
-.categories {
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  gap:9px;
-  width:100%;
-}
-.category {
-  min-width:0;
-  min-height:105px;
-  border:1px solid var(--gold);
-  border-radius:7px;
-  background:#faf7ef;
-  color:#3c3326;
-  padding:12px 3px;
-  text-align:center;
-  box-shadow:inset 0 0 0 3px #e9dfca;
-  transition:.2s;
-  overflow-wrap:anywhere;
-}
-.category:active { transform:scale(.96); }
-.category.active {
-  background:#e9dfca;
-  border:2px solid #98723b;
-  box-shadow:inset 0 0 0 2px #d6c29b;
-}
-.category-icon {
-  font-size:27px;
-  display:block;
-  margin-bottom:7px;
-  color:#96713c;
-}
-.category-name {
-  font-size:11px;
-  line-height:1.6;
-  font-weight:600;
-}
-
-.lecture-list {
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:13px;
-  width:100%;
-  min-width:0;
-}
-.lecture {
-  min-width:0;
-  background:#faf7ef;
-  border:1px solid var(--line);
-  border-radius:8px;
-  overflow:hidden;
-  box-shadow:0 3px 9px #382b1b12;
-  cursor:pointer;
-}
-.cover {
-  height:155px;
-  color:white;
-  display:flex;
-  flex-direction:column;
-  justify-content:space-between;
-  padding:13px 11px;
-  position:relative;
-  overflow:hidden;
-  background:var(--navy);
-}
-.cover::after {
-  content:attr(data-symbol);
-  position:absolute;
-  right:-8px;
-  bottom:-23px;
-  font-size:105px;
-  opacity:.23;
-  pointer-events:none;
-}
-.cover.history { background:linear-gradient(145deg,#473b35,#a36c4c); }
-.cover.geo { background:linear-gradient(145deg,#142c43,#39718a); }
-.cover.body { background:linear-gradient(145deg,#172a3b,#587486); }
-.cover.food { background:linear-gradient(145deg,#344331,#8b925c); }
-.cover.space { background:linear-gradient(145deg,#111a35,#444d78); }
-.cover.science { background:linear-gradient(145deg,#19344b,#477c88); }
-.cover small {
-  font-size:9px;
-  letter-spacing:2px;
-  color:#e8d4ad;
-  position:relative;
-  z-index:1;
-}
-.cover strong {
-  font-size:15px;
-  line-height:1.7;
-  position:relative;
-  z-index:1;
-  text-shadow:0 2px 5px #0008;
-}
-.lecture-info { padding:9px 10px 11px; }
-.lecture-category { color:#94713f;font-size:10px; }
-.lecture-meta {
-  display:flex;
-  justify-content:space-between;
-  gap:4px;
-  font-size:10px;
-  color:var(--muted);
-  margin-top:5px;
-}
-.empty-note {
-  font-size:12px;
-  color:var(--muted);
-  padding:15px 0;
-}
-
-/* 固定表示をやめ、ページ末尾に置くナビゲーション */
-.bottom-nav {
-  position:relative;
-  width:100%;
-  background:var(--navy);
-  color:#e8dcc5;
-  border-top:3px double var(--gold);
-  display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
-  padding:12px 4px calc(14px + env(safe-area-inset-bottom));
-  border-radius:0 0 22px 22px;
-  margin-top:15px;
-}
-
-.nav-item {
-  border:0;
-  background:transparent;
-  color:#c8bda8;
-  text-align:center;
-  font-size:10px;
-  padding:2px;
-}
-.nav-item span {
-  display:block;
-  font-size:22px;
-  margin-bottom:3px;
-}
-.nav-item.active { color:#e4c17e; }
-
-@media (max-width:380px) {
-  main { padding-left:11px;padding-right:11px; }
-  .progress-panel {
-    grid-template-columns:1.4fr .8fr .8fr;
-    gap:5px;
-  }
-  .progress-title { font-size:13px; }
-  .progress-caption { font-size:9px; }
-  .stat-label { font-size:9px; }
-  .category-name { font-size:10px; }
-  .section-heading h2 { font-size:17px; }
-}
-
-@media (min-width:600px) {
-  main { padding-top:25px; }
-  .hero { padding:32px; }
-  .categories { grid-template-columns:repeat(7,minmax(0,1fr)); }
-  .lecture-list { grid-template-columns:repeat(3,minmax(0,1fr)); }
-  .cover { height:190px; }
-}
+:root{--navy:#101827;--navy2:#1b2a40;--gold:#b49662;--gold2:#dfc99e;--paper:#f4f0e7;--card:#fbf9f4;--ink:#282820;--muted:#817c70;--line:#d9d0bd}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif JP",serif;overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+.site-header{background:var(--navy);color:#f5eddf;text-align:center;padding:28px 18px 25px;border-bottom:3px solid var(--gold);position:relative;overflow:hidden}
+.site-header:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 22px,#ffffff05 23px 24px);pointer-events:none}
+.mark{font-size:27px;color:var(--gold2);line-height:1}
+.brand-en{font:600 14px "Cormorant Garamond",serif;letter-spacing:7px;margin:8px 0 2px;color:#d5c6a7}
+.brand-jp{font-size:clamp(30px,8vw,42px);letter-spacing:.24em;margin:0 0 5px;font-weight:500}
+.tagline{font-size:12px;letter-spacing:.18em;color:#cbbd9e}
+main{width:min(100%,900px);margin:auto;padding:20px 16px 34px}
+.eyebrow{font-size:10px;letter-spacing:.22em;color:var(--gold2);font-family:"Cormorant Garamond",serif}
+.feature{position:relative;min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;border:1px solid #a88c5a;border-radius:3px;background:radial-gradient(ellipse at 72% 35%,#64758a 0,#34455d 24%,transparent 48%),linear-gradient(130deg,#0e1a2b 0%,#1d3048 58%,#29384a 100%);color:#f7f0e3;padding:24px 22px;box-shadow:0 9px 24px #17223520}
+.feature:before{content:"";position:absolute;width:230px;height:230px;border:1px solid #d9c18b55;border-radius:50%;right:-48px;top:20px;box-shadow:0 0 0 18px #d9c18b0a,0 0 0 38px #d9c18b08}
+.feature:after{content:"✧";position:absolute;right:55px;top:44px;font-size:100px;color:#d7c18e55}
+.feature-copy{position:relative;z-index:1;max-width:520px}
+.feature-kicker{display:inline-block;border-top:1px solid var(--gold2);border-bottom:1px solid var(--gold2);padding:7px 0;margin-bottom:15px;color:var(--gold2);font-size:11px;letter-spacing:.16em}
+.feature h1{font-size:clamp(27px,6vw,40px);line-height:1.5;letter-spacing:.04em;font-weight:500;margin:0}
+.feature-sub{font-size:13px;color:#d9cdb8;margin:5px 0 12px}
+.feature-desc{font-size:12px;line-height:2;color:#e3ddcf;max-width:390px;margin:0}
+.feature-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:22px}
+.read-btn{border:1px solid #e2c995;background:linear-gradient(135deg,#d9c18d,#aa8750);color:#201b14;padding:12px 17px;border-radius:2px;font-size:13px;font-weight:700}
+.read-btn:active{transform:translateY(1px)}
+.time{font-size:11px;color:#d9c18d}
+.stats{display:grid;grid-template-columns:1.5fr 1fr 1fr;margin:16px 0 27px;background:#faf8f2;border:1px solid var(--line);padding:15px 12px;gap:8px}
+.progress-cell{display:flex;align-items:center;gap:10px;min-width:0}
+.progress-symbol{font-size:26px;color:var(--gold)}
+.stat-title{font-size:13px;font-weight:600}
+.track{height:5px;background:#e3ded3;margin:7px 0 5px}
+.track span{display:block;width:12%;height:100%;background:var(--gold)}
+.stat-caption{font-size:10px;color:var(--muted)}
+.stat{text-align:center;border-left:1px solid var(--line);padding:2px 0}
+.stat-label{font-size:10px;color:var(--muted)}
+.stat-value{font:600 30px "Cormorant Garamond",serif;color:#51432d;line-height:1.35}
+.section{margin:28px 0}
+.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;border-bottom:1px solid var(--gold);padding-bottom:9px;margin-bottom:14px}
+.section-head h2{font-size:18px;letter-spacing:.07em;font-weight:500;margin:0}
+.section-head button{border:0;background:none;color:#88744e;font-size:11px;padding:4px 0;white-space:nowrap}
+.category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.category{min-width:0;min-height:94px;background:#faf8f2;border:1px solid var(--line);color:var(--ink);padding:11px 4px;text-align:center}
+.category .symbol{display:block;font-size:23px;color:#9a7b49;margin-bottom:6px}
+.category .name{display:block;font-size:10px;line-height:1.5}
+.category.active{background:#e9e0ce;border-color:#9d8150;box-shadow:inset 0 0 0 2px #d9c9a8}
+.book-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.book{min-width:0;background:var(--card);border:1px solid var(--line);overflow:hidden;cursor:pointer;transition:transform .18s}
+.book:active{transform:scale(.985)}
+.book-cover{height:158px;padding:13px;display:flex;flex-direction:column;justify-content:space-between;color:#f7f0e3;position:relative;overflow:hidden}
+.book-cover:after{content:attr(data-mark);position:absolute;right:3px;bottom:-25px;font-size:100px;opacity:.22}
+.book-cover small,.book-cover strong{position:relative;z-index:1}
+.book-cover small{font:600 10px "Cormorant Garamond",serif;letter-spacing:.18em;color:#e6d3ac}
+.book-cover strong{font-size:15px;line-height:1.65;font-weight:500;max-width:90%}
+.c-science{background:radial-gradient(circle at 70% 30%,#6d9ca3,transparent 33%),linear-gradient(140deg,#142b3d,#36596b)}
+.c-history{background:radial-gradient(circle at 70% 30%,#b27a56,transparent 35%),linear-gradient(140deg,#3d302c,#76503d)}
+.c-geo{background:radial-gradient(circle at 70% 30%,#6b9aa8,transparent 35%),linear-gradient(140deg,#132b42,#345e72)}
+.c-body{background:radial-gradient(circle at 70% 30%,#8da0a0,transparent 35%),linear-gradient(140deg,#263a43,#506c73)}
+.c-food{background:radial-gradient(circle at 70% 30%,#b1a36c,transparent 35%),linear-gradient(140deg,#34402e,#68754b)}
+.c-art{background:radial-gradient(circle at 70% 30%,#8a82a6,transparent 35%),linear-gradient(140deg,#24213a,#514c70)}
+.book-info{padding:10px 11px 12px}
+.book-category{font-size:10px;color:#98794a}
+.book-title{font-size:12px;line-height:1.6;margin-top:4px;min-height:38px}
+.book-meta{font-size:10px;color:var(--muted);margin-top:7px}
+.empty{font-size:12px;color:var(--muted);padding:15px 2px}
+.bottom-nav{position:sticky;bottom:0;z-index:10;width:100%;background:#111d30;color:#c9bea8;border-top:2px solid var(--gold);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #17223518}
+.nav-item{border:0;background:none;color:inherit;font-size:10px;padding:3px 0}
+.nav-item .nav-icon{display:block;font-size:21px;margin-bottom:2px}
+.nav-item.active{color:#e4c98e}
+@media(min-width:620px){main{padding:28px 24px 40px}.feature{min-height:360px;padding:32px}.category-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.book-cover{height:190px}}
+@media(max-width:360px){main{padding-left:11px;padding-right:11px}.stats{grid-template-columns:1.35fr .8fr .8fr;padding:12px 7px}.stat-title{font-size:11px}.stat-caption{font-size:9px}.category .name{font-size:9px}.feature{padding:19px 16px}.feature-desc{font-size:11px}}
 </style>
 </head>
-
 <body>
-
-<header class="header">
-  <div class="logo-icon">♧</div>
-  <div class="logo-en">MIO LIBRARY</div>
-  <div class="logo-jp">ミオ図書館</div>
-  <div class="tagline">毎日、ひとつ世界を知る。</div>
+<header class="site-header">
+  <div class="mark">♧</div><div class="brand-en">MIO LIBRARY</div>
+  <h1 class="brand-jp">ミオ図書館</h1><div class="tagline">毎日、ひとつ世界を知る。</div>
 </header>
-
 <main>
-
-<section class="hero">
-  <div class="ribbon">本日の講座</div>
-  <h1>電気の正体を探る</h1>
-  <div class="hero-sub">— 見えない粒子の物語 —</div>
-  <p class="hero-desc">
-    私たちの暮らしを支える「電気」。
-    その正体を、原子と電子の世界から
-    ひもときます。
-  </p>
-  <div class="hero-bottom">
-    <span class="duration">◷ 5〜10分で読める教養講座</span>
-    <button class="read-button" onclick="openLesson('電気の正体を探る')">
-      この講座を読む　›
-    </button>
-  </div>
-</section>
-
-<section class="progress-panel">
-  <div class="progress-main">
-    <div class="progress-icon">♧</div>
-    <div style="flex:1;min-width:0">
-      <div class="progress-title">学習の進捗</div>
-      <div class="progress-track"><div class="progress-fill"></div></div>
-      <div class="progress-caption">読了 12 / 100 講座</div>
+  <section class="feature">
+    <div class="feature-copy">
+      <div class="feature-kicker">TODAY'S LECTURE　/　本日の講座</div>
+      <h1>電気の正体を探る</h1>
+      <div class="feature-sub">— 見えない粒子の物語 —</div>
+      <p class="feature-desc">私たちの暮らしを支える「電気」。原子と電子の世界から、その正体をひもときます。</p>
+      <div class="feature-foot"><span class="time">◷ 5〜10分で読める教養講座</span><button class="read-btn" onclick="openLesson('電気の正体を探る')">講座を読む　›</button></div>
     </div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">お気に入り</div>
-    <div class="stat-number">5</div>
-  </div>
-  <div class="stat">
-    <div class="stat-label">今月の読了</div>
-    <div class="stat-number">8</div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="section-heading">
-    <h2>✧ 分野から探す</h2>
-    <span onclick="showAll()">すべての講座を見る　›</span>
-  </div>
-
-  <div class="categories">
-    <button class="category" onclick="filterCategory('歴史・文明',this)">
-      <span class="category-icon">♜</span>
-      <span class="category-name">歴史・文明</span>
-    </button>
-    <button class="category" onclick="filterCategory('化学・自然科学',this)">
-      <span class="category-icon">⚗</span>
-      <span class="category-name">化学・自然科学</span>
-    </button>
-    <button class="category" onclick="filterCategory('地理・地政学',this)">
-      <span class="category-icon">◎</span>
-      <span class="category-name">地理・地政学</span>
-    </button>
-    <button class="category" onclick="filterCategory('運動生理学',this)">
-      <span class="category-icon">♧</span>
-      <span class="category-name">運動生理学</span>
-    </button>
-    <button class="category" onclick="filterCategory('栄養学',this)">
-      <span class="category-icon">❖</span>
-      <span class="category-name">栄養学</span>
-    </button>
-    <button class="category" onclick="filterCategory('哲学・心理学',this)">
-      <span class="category-icon">◉</span>
-      <span class="category-name">哲学・心理学</span>
-    </button>
-    <button class="category" onclick="filterCategory('文学・芸術',this)">
-      <span class="category-icon">✒</span>
-      <span class="category-name">文学・芸術</span>
-    </button>
-  </div>
-</section>
-
-<section class="section" id="lectures-section">
-  <div class="section-heading">
-    <h2 id="recent-heading">♧ 最近の講座</h2>
-    <span onclick="showAll()">すべて見る　›</span>
-  </div>
-
-  <div class="lecture-list">
-
-    <article class="lecture" data-category="地理・地政学" onclick="openLesson('海の細道が世界経済を動かす')">
-      <div class="cover geo" data-symbol="⌁">
-        <small>GEOGRAPHY</small>
-        <strong>海の細道が<br>世界経済を動かす</strong>
-      </div>
-      <div class="lecture-info">
-        <div class="lecture-category">地理・地政学</div>
-        <div class="lecture-meta"><span>講座</span><span>◷ 8分</span></div>
-      </div>
-    </article>
-
-    <article class="lecture" data-category="歴史・文明" onclick="openLesson('都市はなぜ生まれたのか')">
-      <div class="cover history" data-symbol="⌂">
-        <small>HISTORY</small>
-        <strong>都市はなぜ<br>生まれたのか</strong>
-      </div>
-      <div class="lecture-info">
-        <div class="lecture-category">歴史・文明</div>
-        <div class="lecture-meta"><span>講座</span><span>◷ 7分</span></div>
-      </div>
-    </article>
-
-    <article class="lecture" data-category="運動生理学" onclick="openLesson('筋トレで何が起きているのか')">
-      <div class="cover body" data-symbol="✧">
-        <small>PHYSIOLOGY</small>
-        <strong>筋トレで<br>何が起きているのか</strong>
-      </div>
-      <div class="lecture-info">
-        <div class="lecture-category">運動生理学</div>
-        <div class="lecture-meta"><span>講座</span><span>◷ 8分</span></div>
-      </div>
-    </article>
-
-    <article class="lecture" data-category="栄養学" onclick="openLesson('たんぱく質の本当のはたらき')">
-      <div class="cover food" data-symbol="❖">
-        <small>NUTRITION</small>
-        <strong>たんぱく質の<br>本当のはたらき</strong>
-      </div>
-      <div class="lecture-info">
-        <div class="lecture-category">栄養学</div>
-        <div class="lecture-meta"><span>講座</span><span>◷ 6分</span></div>
-      </div>
-    </article>
-
-    <article class="lecture" data-category="文学・芸術" onclick="openLesson('人はなぜ宇宙を目指すのか')">
-      <div class="cover space" data-symbol="✧">
-        <small>ART & CULTURE</small>
-        <strong>人はなぜ<br>宇宙を目指すのか</strong>
-      </div>
-      <div class="lecture-info">
-        <div class="lecture-category">文学・芸術</div>
-        <div class="lecture-meta"><span>講座</span><span>◷ 8分</span></div>
-      </div>
-    </article>
-
-    <article class="lecture" data-category="化学・自然科学" onclick="openLesson('原子の世界をのぞく')">
-      <div class="cover science" data-symbol="◎">
-        <small>SCIENCE</small>
-        <strong>原子の世界を<br>のぞく</strong>
-      </div>
-      <div class="lecture-info">
-        <div class="lecture-category">化学・自然科学</div>
-        <div class="lecture-meta"><span>講座</span><span>◷ 7分</span></div>
-      </div>
-    </article>
-
-  </div>
-
-  <p class="empty-note" id="empty-note" hidden>
-    この分野の講座はまだありません。
-  </p>
-</section>
-
+  </section>
+  <section class="stats" aria-label="学習状況">
+    <div class="progress-cell"><span class="progress-symbol">♧</span><div style="flex:1;min-width:0"><div class="stat-title">学習の進捗</div><div class="track"><span></span></div><div class="stat-caption">読了 12 / 100 講座</div></div></div>
+    <div class="stat"><div class="stat-label">お気に入り</div><div class="stat-value">5</div></div>
+    <div class="stat"><div class="stat-label">今月の読了</div><div class="stat-value">8</div></div>
+  </section>
+  <section class="section" id="shelves">
+    <div class="section-head"><h2>分野から探す</h2><button onclick="showAll()">すべての講座　›</button></div>
+    <div class="category-grid">
+      <button class="category" onclick="filterCategory('歴史・文明',this)"><span class="symbol">♜</span><span class="name">歴史・文明</span></button>
+      <button class="category" onclick="filterCategory('化学・自然科学',this)"><span class="symbol">⚗</span><span class="name">自然科学</span></button>
+      <button class="category" onclick="filterCategory('地理・地政学',this)"><span class="symbol">◎</span><span class="name">地理・地政学</span></button>
+      <button class="category" onclick="filterCategory('運動生理学',this)"><span class="symbol">♧</span><span class="name">運動生理学</span></button>
+      <button class="category" onclick="filterCategory('栄養学',this)"><span class="symbol">❖</span><span class="name">栄養学</span></button>
+      <button class="category" onclick="filterCategory('哲学・心理学',this)"><span class="symbol">◉</span><span class="name">哲学・心理</span></button>
+      <button class="category" onclick="filterCategory('文学・芸術',this)"><span class="symbol">✒</span><span class="name">文学・芸術</span></button>
+    </div>
+  </section>
+  <section class="section" id="lectures">
+    <div class="section-head"><h2 id="list-title">最近の講座</h2><button onclick="showAll()">一覧に戻す　↗</button></div>
+    <div class="book-grid">
+      <article class="book" data-category="地理・地政学" onclick="openLesson('海の細道が世界経済を動かす')"><div class="book-cover c-geo" data-mark="⌁"><small>GEOGRAPHY</small><strong>海の細道が<br>世界経済を動かす</strong></div><div class="book-info"><div class="book-category">地理・地政学</div><div class="book-title">海の細道が世界経済を動かす</div><div class="book-meta">講座　・　8分</div></div></article>
+      <article class="book" data-category="歴史・文明" onclick="openLesson('都市はなぜ生まれたのか')"><div class="book-cover c-history" data-mark="⌂"><small>HISTORY</small><strong>都市はなぜ<br>生まれたのか</strong></div><div class="book-info"><div class="book-category">歴史・文明</div><div class="book-title">都市はなぜ生まれたのか</div><div class="book-meta">講座　・　7分</div></div></article>
+      <article class="book" data-category="運動生理学" onclick="openLesson('筋トレで何が起きているのか')"><div class="book-cover c-body" data-mark="✧"><small>PHYSIOLOGY</small><strong>筋トレで<br>何が起きているのか</strong></div><div class="book-info"><div class="book-category">運動生理学</div><div class="book-title">筋トレで何が起きているのか</div><div class="book-meta">講座　・　8分</div></div></article>
+      <article class="book" data-category="栄養学" onclick="openLesson('たんぱく質の本当のはたらき')"><div class="book-cover c-food" data-mark="❖"><small>NUTRITION</small><strong>たんぱく質の<br>本当のはたらき</strong></div><div class="book-info"><div class="book-category">栄養学</div><div class="book-title">たんぱく質の本当のはたらき</div><div class="book-meta">講座　・　6分</div></div></article>
+      <article class="book" data-category="文学・芸術" onclick="openLesson('人はなぜ宇宙を目指すのか')"><div class="book-cover c-art" data-mark="✧"><small>ART & CULTURE</small><strong>人はなぜ<br>宇宙を目指すのか</strong></div><div class="book-info"><div class="book-category">文学・芸術</div><div class="book-title">人はなぜ宇宙を目指すのか</div><div class="book-meta">講座　・　8分</div></div></article>
+      <article class="book" data-category="化学・自然科学" onclick="openLesson('原子の世界をのぞく')"><div class="book-cover c-science" data-mark="◎"><small>SCIENCE</small><strong>原子の世界を<br>のぞく</strong></div><div class="book-info"><div class="book-category">化学・自然科学</div><div class="book-title">原子の世界をのぞく</div><div class="book-meta">講座　・　7分</div></div></article>
+    </div>
+    <p class="empty" id="empty" hidden>この分野の講座はまだありません。</p>
+  </section>
 </main>
-
-<nav class="bottom-nav">
-  <button class="nav-item active" onclick="goHome(this)">
-    <span>⌂</span>ホーム
-  </button>
-  <button class="nav-item" onclick="showAll();setNav(this)">
-    <span>▤</span>書架
-  </button>
-  <button class="nav-item" onclick="setNav(this)">
-    <span>☆</span>お気に入り
-  </button>
-  <button class="nav-item" onclick="setNav(this)">
-    <span>▥</span>学習記録
-  </button>
+<nav class="bottom-nav" aria-label="メインナビゲーション">
+  <button class="nav-item active" onclick="goHome(this)"><span class="nav-icon">⌂</span>ホーム</button>
+  <button class="nav-item" onclick="goShelves(this)"><span class="nav-icon">▤</span>書架</button>
+  <button class="nav-item" onclick="showFavorites(this)"><span class="nav-icon">☆</span>お気に入り</button>
+  <button class="nav-item" onclick="showRecord(this)"><span class="nav-icon">▥</span>学習記録</button>
 </nav>
-
 <script>
-function openLesson(title) {
-  alert('「' + title + '」の講座ページは次の実装でつなぎます。');
+function openLesson(title){alert('「'+title+'」の講座本文は、次の実装で接続します。');}
+function setActive(button){document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));button.classList.add('active');}
+function filterCategory(category,button){
+  document.querySelectorAll('.book').forEach(card=>card.hidden=card.dataset.category!==category);
+  document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
+  button.classList.add('active');document.getElementById('list-title').textContent=category+'の講座';
+  document.getElementById('empty').hidden=[...document.querySelectorAll('.book')].some(x=>!x.hidden);
+  document.getElementById('lectures').scrollIntoView({behavior:'smooth'});
 }
-
-function filterCategory(category,button) {
-  const cards = document.querySelectorAll('.lecture');
-  let count = 0;
-
-  cards.forEach(card => {
-    const match = card.dataset.category === category;
-    card.style.display = match ? '' : 'none';
-    if (match) count++;
-  });
-
-  document.querySelectorAll('.category').forEach(item => {
-    item.classList.remove('active');
-  });
-
-  button.classList.add('active');
-
-  document.getElementById('recent-heading').textContent =
-    category + 'の講座';
-
-  document.getElementById('empty-note').hidden = count !== 0;
-
-  document.getElementById('lectures-section').scrollIntoView({
-    behavior:'smooth',
-    block:'start'
-  });
+function showAll(){
+  document.querySelectorAll('.book').forEach(x=>x.hidden=false);
+  document.querySelectorAll('.category').forEach(x=>x.classList.remove('active'));
+  document.getElementById('list-title').textContent='最近の講座';document.getElementById('empty').hidden=true;
 }
-
-function showAll() {
-  document.querySelectorAll('.lecture').forEach(card => {
-    card.style.display = '';
-  });
-
-  document.querySelectorAll('.category').forEach(item => {
-    item.classList.remove('active');
-  });
-
-  document.getElementById('recent-heading').textContent = '♧ 最近の講座';
-  document.getElementById('empty-note').hidden = true;
-}
-
-function setNav(button) {
-  document.querySelectorAll('.nav-item').forEach(item => {
-    item.classList.remove('active');
-  });
-  button.classList.add('active');
-}
-
-function goHome(button) {
-  setNav(button);
-  showAll();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
+function goHome(button){setActive(button);showAll();window.scrollTo({top:0,behavior:'smooth'});}
+function goShelves(button){setActive(button);document.getElementById('shelves').scrollIntoView({behavior:'smooth'});}
+function showFavorites(button){setActive(button);document.getElementById('list-title').textContent='お気に入り';document.getElementById('empty').hidden=false;document.getElementById('empty').textContent='お気に入り機能は次の実装で追加します。';document.querySelectorAll('.book').forEach(x=>x.hidden=true);document.getElementById('lectures').scrollIntoView({behavior:'smooth'});}
+function showRecord(button){setActive(button);document.getElementById('list-title').textContent='学習記録';document.getElementById('empty').hidden=false;document.getElementById('empty').textContent='学習記録機能は次の実装で追加します。';document.querySelectorAll('.book').forEach(x=>x.hidden=true);document.getElementById('lectures').scrollIntoView({behavior:'smooth'});}
 </script>
-
 </body>
 </html>
