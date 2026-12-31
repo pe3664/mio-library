@@ -76,6 +76,23 @@ main{width:min(100%,900px);margin:auto;padding:20px 16px 34px}
 .nav-item.active{color:#e4c98e}
 @media(min-width:620px){main{padding:28px 24px 40px}.feature{min-height:360px;padding:32px}.category-grid{grid-template-columns:repeat(7,minmax(0,1fr))}.book-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.book-cover{height:190px}}
 @media(max-width:360px){main{padding-left:11px;padding-right:11px}.stats{grid-template-columns:1.35fr .8fr .8fr;padding:12px 7px}.stat-title{font-size:11px}.stat-caption{font-size:9px}.category .name{font-size:9px}.feature{padding:19px 16px}.feature-desc{font-size:11px}}
+
+.lesson-modal{position:fixed;inset:0;z-index:30;background:#f4f0e7;color:#282820;overflow:auto;padding:0 0 calc(30px + env(safe-area-inset-bottom));display:none}
+.lesson-modal.open{display:block}
+.lesson-top{background:#101827;color:#f5eddf;padding:22px 18px 25px;border-bottom:3px solid #b49662}
+.lesson-back{border:1px solid #b49662;background:transparent;color:#e5d1a5;padding:8px 13px;margin-bottom:18px}
+.lesson-kicker{font:600 11px "Cormorant Garamond",serif;letter-spacing:.2em;color:#dfc99e}
+.lesson-title{font-size:27px;line-height:1.55;font-weight:500;margin:10px 0}
+.lesson-byline{font-size:12px;color:#cbbd9e}
+.lesson-body{max-width:760px;margin:auto;padding:22px 19px}
+.lesson-lead{font-size:15px;line-height:2.05;border-left:3px solid #b49662;padding:3px 0 3px 14px;margin:0 0 24px}
+.lesson-body h2{font-size:18px;font-weight:600;border-bottom:1px solid #b49662;padding-bottom:8px;margin:27px 0 12px}
+.lesson-body p{font-size:14px;line-height:2.05;margin:10px 0}
+.lesson-note{background:#e9e0ce;border:1px solid #d9c9a8;padding:14px;margin:18px 0;font-size:13px;line-height:1.9}
+.lesson-quiz{border:1px solid #b49662;background:#fbf9f4;padding:16px;margin-top:24px}
+.lesson-quiz button{display:block;width:100%;text-align:left;background:#f4f0e7;border:1px solid #d9d0bd;padding:11px;margin:8px 0;color:#282820;font-size:13px}
+.lesson-answer{display:none;font-size:13px;line-height:1.9;margin-top:12px}
+
 </style>
 </head>
 <body>
@@ -123,6 +140,12 @@ main{width:min(100%,900px);margin:auto;padding:20px 16px 34px}
     <p class="empty" id="empty" hidden>この分野の講座はまだありません。</p>
   </section>
 </main>
+
+<section class="lesson-modal" id="lesson-modal" aria-modal="true" role="dialog" aria-labelledby="lesson-title">
+ <header class="lesson-top"><button class="lesson-back" onclick="closeLesson()">‹ 書架へ戻る</button><div class="lesson-kicker">MIO LIBRARY　/　LECTURE</div><h1 class="lesson-title" id="lesson-title"></h1><div class="lesson-byline" id="lesson-byline">白石 澪　・　約7分</div></header>
+ <article class="lesson-body"><p class="lesson-lead" id="lesson-lead"></p><div id="lesson-content"></div><section class="lesson-quiz"><h2>理解を確かめる</h2><p id="quiz-question"></p><div id="quiz-options"></div><div class="lesson-answer" id="quiz-answer"></div></section></article>
+</section>
+
 <nav class="bottom-nav" aria-label="メインナビゲーション">
   <button class="nav-item active" onclick="goHome(this)"><span class="nav-icon">⌂</span>ホーム</button>
   <button class="nav-item" onclick="goShelves(this)"><span class="nav-icon">▤</span>書架</button>
@@ -130,7 +153,32 @@ main{width:min(100%,900px);margin:auto;padding:20px 16px 34px}
   <button class="nav-item" onclick="showRecord(this)"><span class="nav-icon">▥</span>学習記録</button>
 </nav>
 <script>
-function openLesson(title){alert('「'+title+'」の講座本文は、次の実装で接続します。');}
+
+const lessonData = {
+ '電気の正体を探る':{category:'化学・自然科学',lead:'電気は、目に見えない小さな粒子のふるまいから生まれる現象です。',sections:[['1｜原子の中にある電荷','物質は原子からできています。原子の中心には正の電荷をもつ陽子と、電荷をもたない中性子があり、その周囲には負の電荷をもつ電子が存在します。通常、陽子の正電荷と電子の負電荷はつり合っています。'],['2｜電子が移動すると','金属の中には比較的自由に動ける電子があります。電池などによって電場が生じると、電子の集団的な移動が起こります。これが電流です。'],['3｜電気はどこから来る？','電池は化学反応によって電荷を動かすエネルギーを供給します。発電機は磁場の中でコイルなどを動かし、電荷を動かす電圧を生み出します。'] ],note:'電流の向きは歴史的な約束で「正の電荷が動く向き」と定義されています。金属中の電子の移動方向とは逆になる点に注意しましょう。',q:'金属の導線で、電流の担い手となる主な粒子は？',opts:['陽子','電子','中性子'],a:'正解は「電子」です。金属では自由電子が移動することで電流が生じます。'},
+ '原子の世界をのぞく':{category:'化学・自然科学',lead:'身の回りの物質は、原子という小さな構成単位からできています。その内部には、電気的な性質をもつ粒子が存在します。',sections:[['1｜原子の基本構造','原子の中心には原子核があり、正の電荷をもつ陽子と、電荷をもたない中性子が集まっています。その周囲には負の電荷をもつ電子が分布しています。'],['2｜元素を決めるもの','原子核に含まれる陽子の数を原子番号といい、元素の種類を決めます。陽子が1個なら水素、6個なら炭素です。中性子の数が異なる原子は同位体と呼ばれます。'],['3｜原子はなぜ結びつく？','原子は電子を共有したり受け渡したりすることで化学結合をつくります。結合の仕方が変わると、物質の性質も大きく変わります。'] ],note:'原子はとても小さく、通常の顕微鏡で一つひとつを直接見ることはできません。原子の存在や構造は、さまざまな実験結果を組み合わせて明らかにされました。',q:'元素の種類を決めるのは、原子核の何の数？',opts:['陽子','中性子','電子'],a:'正解は「陽子」です。陽子の数が原子番号となり、元素の種類を決めます。'},
+ '海の細道が世界経済を動かす':{category:'地理・地政学',lead:'世界の物流は、広い海だけでなく、狭い海峡や運河にも支えられています。',sections:[['1｜海上交通の chokepoint','海峡や運河のように船が集中する狭い通路は、海上交通の要衝です。遠回りを避けられる一方、通行障害が起きると影響が広範囲に及びます。'],['2｜物流と価格','輸送日数や保険料が増えると、燃料・食料・工業製品の価格にも影響することがあります。'],['3｜地理が政治になる','要衝をめぐっては、沿岸国の安全保障や国際協力が重要になります。'] ],note:'地図を見るときは、産地と消費地だけでなく、その間を結ぶ航路にも注目してみましょう。',q:'海上交通の要衝が重要な理由は？',opts:['船が集中し、物流への影響が大きい','海には国境がないから','船は必ず同じ航路を通るから'],a:'正解は「船が集中し、物流への影響が大きい」です。狭い通路の障害は、広い地域の物流に波及します。'},
+ '都市はなぜ生まれたのか':{category:'歴史・文明',lead:'都市は、人々が集まって暮らすだけの場所ではありません。食料生産、交易、政治、技術が結びついた拠点です。',sections:[['1｜農耕と定住','農耕が広がると、食料を一定の場所で生産・貯蔵できるようになり、定住する人々が増えました。'],['2｜分業の始まり','食料生産を担う人々以外に、職人、商人、祭祀や統治に関わる人々が現れ、仕事の分化が進みました。'],['3｜都市の役割','交易や情報交換、共同作業、防衛、政治の中心として都市が発達しました。'] ],note:'都市の成立は一つの原因だけでは説明できません。環境、農業技術、交易、権力形成などが地域ごとに異なる形で関係しました。',q:'農耕と定住が都市の成立を支えた理由は？',opts:['食料を貯蔵できるようになった','移動が禁止された','気候が世界中で同じになった'],a:'正解は「食料を貯蔵できるようになった」です。食料の余剰が分業や人口集中を支える条件になりました。'},
+ '筋トレで何が起きているのか':{category:'運動生理学',lead:'筋力トレーニングは、筋肉に負荷を与え、回復の過程で身体の適応を促す運動です。',sections:[['1｜筋肉への刺激','筋肉は収縮して力を発揮します。負荷がかかると、筋線維や神経系に刺激が生じます。'],['2｜回復と適応','運動後、身体は栄養と休養を使って組織を修復し、次の負荷に備えます。継続的なトレーニングで筋力や筋量が変化します。'],['3｜続けるための原則','負荷は段階的に調整し、十分な休養をとることが大切です。毎回限界まで行う必要はありません。'] ],note:'筋力の向上には筋肉だけでなく、動作を調整する神経系の適応も関わります。',q:'トレーニング後の回復に欠かせないものは？',opts:['休養と栄養','毎日同じ部位を限界まで鍛えること','水分を控えること'],a:'正解は「休養と栄養」です。身体が回復・適応する時間を確保しましょう。'},
+ 'たんぱく質の本当のはたらき':{category:'栄養学',lead:'たんぱく質は筋肉だけでなく、酵素、ホルモン、免疫に関わる物質など、身体の多くの部分を支えています。',sections:[['1｜アミノ酸からできている','たんぱく質はアミノ酸がつながったものです。食事で摂ったたんぱく質は消化され、アミノ酸などに分解・吸収されます。'],['2｜身体をつくり、働かせる','筋肉や皮膚などの材料になるほか、酵素や一部のホルモン、抗体の材料にもなります。'],['3｜食事で分けて摂る','肉、魚、卵、大豆製品、乳製品など、複数の食品を組み合わせると摂りやすくなります。'] ],note:'必要量は年齢、体格、活動量、健康状態などによって異なります。特定の食品だけに頼らず、食事全体で考えましょう。',q:'たんぱく質を構成する基本単位は？',opts:['脂肪酸','アミノ酸','ブドウ糖'],a:'正解は「アミノ酸」です。アミノ酸が多数つながって、さまざまなたんぱく質になります。'},
+ '人はなぜ宇宙を目指すのか':{category:'文学・芸術',lead:'宇宙への関心は、科学技術だけでなく、人間の好奇心や文化、世界観とも深く結びついています。',sections:[['1｜知りたいという欲求','人類は古くから星の動きを観測し、暦や航海、物語に役立ててきました。'],['2｜技術が広げた視野','望遠鏡やロケット、人工衛星によって、宇宙を調べる方法と人類の活動範囲が広がりました。'],['3｜地球を見つめ直す','宇宙から地球を観測することで、気象や環境の理解が進み、地球の有限性を意識する視点も生まれました。'] ],note:'宇宙探査には大きな費用やリスクもあります。科学的成果、社会的な意義、資源配分など複数の観点から考えることが大切です。',q:'人工衛星が地球観測に役立つ理由は？',opts:['広い範囲を継続して観測できる','天候の影響を一切受けない','地上のすべてを直接見られる'],a:'正解は「広い範囲を継続して観測できる」です。観測機器や軌道によって得意な対象は異なります。'}
+};
+function openLesson(title){
+ const d=lessonData[title]; if(!d){return;}
+ document.getElementById('lesson-title').textContent=title;
+ document.getElementById('lesson-byline').textContent=d.category+'　・　約7分';
+ document.getElementById('lesson-lead').textContent=d.lead;
+ const host=document.getElementById('lesson-content');host.innerHTML='';
+ d.sections.forEach(s=>{const h=document.createElement('h2');h.textContent=s[0];const p=document.createElement('p');p.textContent=s[1];host.append(h,p);});
+ const note=document.createElement('div');note.className='lesson-note';note.textContent='覚えておきたいこと｜'+d.note;host.append(note);
+ document.getElementById('quiz-question').textContent=d.q;
+ const opts=document.getElementById('quiz-options');opts.innerHTML='';
+ d.opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{const a=document.getElementById('quiz-answer');a.style.display='block';a.textContent=d.a;};opts.append(b);});
+ document.getElementById('quiz-answer').style.display='none';
+ document.getElementById('lesson-modal').classList.add('open');document.body.style.overflow='hidden';
+}
+function closeLesson(){document.getElementById('lesson-modal').classList.remove('open');document.body.style.overflow='';}
+
 function setActive(button){document.querySelectorAll('.nav-item').forEach(x=>x.classList.remove('active'));button.classList.add('active');}
 function filterCategory(category,button){
   document.querySelectorAll('.book').forEach(card=>card.hidden=card.dataset.category!==category);
