@@ -231,17 +231,34 @@ const lessonVisuals = {
  '原子の世界をのぞく':{heading:'原子をつくる粒子',nodes:[['原子核','陽子・中性子'],['電子','負の電荷を持つ'],['原子','全体では中性にも']],caption:'原子の性質は、内部の粒子の種類や配置と深く関係しています。'}
 };
 function renderLessonVisual(title){
- const v=lessonVisuals[title];const host=document.getElementById('lesson-visual');
- if(!v){host.innerHTML='';return;}
- host.innerHTML='<section class="lesson-visual" aria-label="講座の概念図"><div class="lesson-visual-label">VISUAL GUIDE / 図解</div><h3>'+v.heading+'</h3><div class="visual-flow">'+v.nodes.map((n,i)=>'<div class="visual-node"><b>'+n[0]+'</b><span>'+n[1]+'</span></div>'+(i<2?'<div class="visual-arrow">›</div>':'')).join('')+'</div><p class="visual-caption">'+v.caption+'</p></section>';
+ const host=document.getElementById('lesson-visual');
+ if(!host)return;
+ const v=lessonVisuals[title] || lessonVisuals[title.trim()];
+ host.replaceChildren();
+ host.hidden=false;
+ host.style.display='block';
+ if(!v)return;
+ const panel=document.createElement('section');panel.className='lesson-visual';panel.setAttribute('aria-label','講座の概念図');
+ const label=document.createElement('div');label.className='lesson-visual-label';label.textContent='VISUAL GUIDE / 図解';
+ const heading=document.createElement('h3');heading.textContent=v.heading;
+ const flow=document.createElement('div');flow.className='visual-flow';
+ v.nodes.forEach((node,i)=>{
+  const item=document.createElement('div');item.className='visual-node';
+  const name=document.createElement('b');name.textContent=node[0];
+  const detail=document.createElement('span');detail.textContent=node[1];
+  item.append(name,detail);flow.append(item);
+  if(i<2){const arrow=document.createElement('div');arrow.className='visual-arrow';arrow.textContent='›';flow.append(arrow);}
+ });
+ const caption=document.createElement('p');caption.className='visual-caption';caption.textContent=v.caption;
+ panel.append(label,heading,flow,caption);host.append(panel);
 }
 function openLesson(title){
  const d=lessonData[title]; if(!d){return;}
  document.getElementById('lesson-title').textContent=title;
  document.getElementById('lesson-byline').textContent=d.category+'　・　約8分';
  document.getElementById('lesson-lead').textContent=d.lead;
- renderLessonVisual(title);
  const host=document.getElementById('lesson-content');host.innerHTML='';
+ renderLessonVisual(title);
  d.sections.forEach(s=>{const h=document.createElement('h2');h.textContent=s[0];const p=document.createElement('p');p.textContent=s[1];host.append(h,p);});
  const note=document.createElement('div');note.className='lesson-note';note.textContent='覚えておきたいこと｜'+d.note;host.append(note);
  const quizHost=document.getElementById('quiz-options');quizHost.innerHTML='';
