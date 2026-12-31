@@ -159,7 +159,7 @@ main{width:min(100%,900px);margin:auto;padding:20px 16px 34px}
 
 <section class="lesson-modal" id="lesson-modal" aria-modal="true" role="dialog" aria-labelledby="lesson-title">
  <header class="lesson-top"><button class="lesson-back" onclick="closeLesson()">‹ 書架へ戻る</button><div class="lesson-kicker">MIO LIBRARY　/　LECTURE</div><h1 class="lesson-title" id="lesson-title"></h1><div class="lesson-byline" id="lesson-byline">白石 澪　・　約7分</div></header>
- <article class="lesson-body"><p class="lesson-lead" id="lesson-lead"></p><div id="lesson-visual"></div><div id="lesson-content"></div><section class="lesson-quiz"><h2>理解を確かめる</h2><p id="quiz-question"></p><div id="quiz-options"></div><div class="lesson-answer" id="quiz-answer"></div></section></article>
+ <article class="lesson-body"><p class="lesson-lead" id="lesson-lead"></p><div id="lesson-content"></div><section class="lesson-quiz"><h2>理解を確かめる</h2><p id="quiz-question"></p><div id="quiz-options"></div><div class="lesson-answer" id="quiz-answer"></div></section></article>
 </section>
 
 <nav class="bottom-nav" aria-label="メインナビゲーション">
@@ -222,89 +222,27 @@ const lessonData = {
  ],quiz:[{question:"古代の天体観測が役立ったことは？",options:["暦や季節の把握","海水の淡水化","地震の完全な予知"],correct:"A",explanation:"太陽や星の動きは暦や農作業の時期を知る手がかりになりました。"},{question:"分光器で天体の光を調べると何がわかる？",options:["元素や温度など","天体の内部を直接触った感触","地表の住所"],correct:"A",explanation:"光の波長の特徴から元素や温度、運動などを推定できます。"},{question:"人工衛星の利用例として適切なのは？",options:["測位や気象観測","地球の自転を止める","地上の天候を必ず晴れにする"],correct:"A",explanation:"衛星は測位、通信、気象観測、災害監視などに使われます。"},{question:"衛星による地球観測の強みは？",options:["広域を繰り返し観測できる","すべての対象を常に高解像度で見られる","地上観測が一切不要になる"],correct:"A",explanation:"同じ地域の変化を広域かつ継続的に記録できますが、解像度などの限界もあります。"},{question:"宇宙探査を評価するときに考えるべき点は？",options:["科学的価値と費用・環境など複数の面","費用だけ","夢だけ"],correct:"A",explanation:"探査には科学・社会的意義と費用や環境面の課題の両方があります。"}],note:'宇宙開発を「夢があるから」または「費用がかかるから」と単純化せず、科学的価値、社会への応用、国際関係、倫理の複数の観点から考えてみましょう。',q:'人工衛星が地球観測に役立つ理由は？',opts:['広い範囲を継続的に観測できる','地上のすべてを常に鮮明に見られる','天候の影響を一切受けない'],a:'正解は「広い範囲を継続的に観測できる」です。搭載するセンサーや軌道によって、気象、海洋、地表など得意な観測対象が異なります。'}
 };
 const lessonVisuals = {
- '電気の正体を探る':{
-  heading:'静電気による髪の毛の帯電',
-  caption:'静電気によって髪の毛が反発し、広がる現象。実験写真で電荷の偏りを観察します。',
-  src:'https://upload.wikimedia.org/wikipedia/commons/0/0f/Electricit%C3%A9_statique_cheveux.jpg',
-  alt:'静電気で髪の毛が広がる写真',
-  credit:'Christophe.Finot / Wikimedia Commons',
-  license:'CC BY-SA 3.0',
-  source:'https://commons.wikimedia.org/wiki/File:Electricité_statique_cheveux.jpg'
- },
- '海の細道が世界経済を動かす':{
-  heading:'宇宙から見たスエズ運河',
-  caption:'地中海と紅海を結ぶ運河と周辺の地形。船舶が集中する海上交通路の位置を確認できます。',
-  src:'https://upload.wikimedia.org/wikipedia/commons/b/b0/Suez_Canal%2C_Port_Said_-_ISS.jpg',
-  alt:'国際宇宙ステーションから撮影したスエズ運河',
-  credit:'NASA / Wikimedia Commons',
-  license:'NASA image, public domain',
-  source:'https://commons.wikimedia.org/wiki/File:Suez_Canal,_Port_Said_-_ISS.jpg'
- },
- '都市はなぜ生まれたのか':{
-  heading:'アテネの古代アゴラと都市景観',
-  caption:'古代アゴラの遺跡と現在のアテネ市街。公共空間を中心に都市が発展した歴史を考える手がかりです。',
-  src:'https://upload.wikimedia.org/wikipedia/commons/0/0d/Panoramic_view_of_the_archaeological_site_of_the_Ancient_Agora_from_the_Areopagus.jpg',
-  alt:'アテネの古代アゴラ遺跡と市街地のパノラマ写真',
-  credit:'George E. Koronaios / Wikimedia Commons',
-  license:'CC0 1.0',
-  source:'https://commons.wikimedia.org/wiki/File:Panoramic_view_of_the_archaeological_site_of_the_Ancient_Agora_from_the_Areopagus.jpg'
- },
- '筋トレで何が起きているのか':{
-  heading:'全身の骨格筋を示す解剖図',
-  caption:'Gray’s Anatomyをもとにした筋肉図。筋肉が骨格に付着し、関節運動を生み出す配置を確認できます。',
-  src:'https://upload.wikimedia.org/wikipedia/commons/9/92/Muscles_anterior.png',
-  alt:'人体前面の骨格筋を示す解剖図',
-  credit:'Mikael Häggström / Wikimedia Commons',
-  license:'Public Domain',
-  source:'https://commons.wikimedia.org/wiki/File:Muscles_anterior.png'
- },
- 'たんぱく質の本当のはたらき':{
-  heading:'細胞骨格を可視化した蛍光顕微鏡写真',
-  caption:'細胞内のアクチンや微小管など、タンパク質でできた構造を蛍光で可視化した画像です。',
-  src:'https://upload.wikimedia.org/wikipedia/commons/7/7e/Cytoskeleton.jpg',
-  alt:'細胞骨格の蛍光顕微鏡写真',
-  credit:'Wikimedia Commons contributor',
-  license:'CC BY-SA (see source)',
-  source:'https://commons.wikimedia.org/wiki/File:Cytoskeleton.jpg'
- },
- '人はなぜ宇宙を目指すのか':{
-  heading:'宇宙から見た地球',
-  caption:'宇宙空間から撮影した地球。人工衛星や有人宇宙飛行が地球観測にもたらす視点を示します。',
-  src:'https://upload.wikimedia.org/wikipedia/commons/b/b2/Earth_viewed_from_space.jpg',
-  alt:'宇宙から撮影した地球の写真',
-  credit:'NASA / Wikimedia Commons',
-  license:'Public Domain',
-  source:'https://commons.wikimedia.org/wiki/File:Earth_viewed_from_space.jpg'
- },
- '原子の世界をのぞく':{
-  heading:'雲箱に残された素粒子の飛跡',
-  caption:'荷電粒子が通過した跡を雲箱で可視化した写真。原子より小さな世界を実験で調べる方法の一例です。',
-  src:'https://upload.wikimedia.org/wikipedia/commons/6/6d/Particle_Tracks_in_AWAN_Expansion_Cloud_Chamber.jpg',
-  alt:'雲箱で観察した素粒子の飛跡',
-  credit:'Kebuk awan / Wikimedia Commons',
-  license:'CC BY-SA',
-  source:'https://commons.wikimedia.org/wiki/File:Particle_Tracks_in_AWAN_Expansion_Cloud_Chamber.jpg'
- }
+ '電気の正体を探る':{heading:'静電気で髪が逆立つ',caption:'帯電した髪の毛どうしが反発して広がる様子。静電気の実験写真です。',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Electricit%C3%A9_statique_cheveux.jpg/960px-Electricit%C3%A9_statique_cheveux.jpg',alt:'静電気で髪が広がる実験写真',credit:'Christophe.Finot',license:'CC BY-SA 3.0',source:'https://commons.wikimedia.org/wiki/File:Electricité_statique_cheveux.jpg'},
+ '海の細道が世界経済を動かす':{heading:'宇宙から見たスエズ運河',caption:'地中海と紅海を結ぶ運河。世界の海上物流が集中する地理的な要衝です。',src:'https://upload.wikimedia.org/wikipedia/commons/b/b0/Suez_Canal%2C_Port_Said_-_ISS.jpg',alt:'宇宙から見たスエズ運河',credit:'NASA',license:'Public Domain',source:'https://commons.wikimedia.org/wiki/File:Suez_Canal,_Port_Said_-_ISS.jpg'},
+ '都市はなぜ生まれたのか':{heading:'古代アテネのアゴラと市街地',caption:'市場・政治・宗教の場が集まった古代アゴラ。都市の中心空間の実例です。',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Panoramic_view_of_the_archaeological_site_of_the_Ancient_Agora_from_the_Areopagus.jpg/960px-Panoramic_view_of_the_archaeological_site_of_the_Ancient_Agora_from_the_Areopagus.jpg',alt:'アテネの古代アゴラ遺跡と市街地',credit:'George E. Koronaios',license:'CC0 1.0',source:'https://commons.wikimedia.org/wiki/File:Panoramic_view_of_the_archaeological_site_of_the_Ancient_Agora_from_the_Areopagus.jpg'},
+ '筋トレで何が起きているのか':{heading:'人体前面の骨格筋',caption:'筋肉の位置と広がりを示す解剖図。骨格に付着した筋肉が関節運動を生みます。',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e5/Muscles_anterior_labeled.png/960px-Muscles_anterior_labeled.png',alt:'人体前面の骨格筋の解剖図',credit:'Mikael Häggström / Gray’s Anatomy',license:'Public Domain',source:'https://commons.wikimedia.org/wiki/File:Muscles_anterior_labeled.png'},
+ 'たんぱく質の本当のはたらき':{heading:'蛍光顕微鏡で見た細胞骨格',caption:'HeLa細胞の細胞骨格。赤いアクチン線維や緑の微小管など、タンパク質が細胞の形を支えます。',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Cytoskeleton.jpg/960px-Cytoskeleton.jpg',alt:'HeLa細胞の細胞骨格の蛍光顕微鏡写真',credit:'Mariantonietta L.',license:'CC BY 4.0',source:'https://commons.wikimedia.org/wiki/File:Cytoskeleton.jpg'},
+ '人はなぜ宇宙を目指すのか':{heading:'宇宙から見た地球',caption:'アポロ17号から撮影された地球。宇宙探査がもたらした新しい視点を象徴する写真です。',src:'https://upload.wikimedia.org/wikipedia/commons/9/97/The_Earth_seen_from_Apollo_17.jpg',alt:'アポロ17号から撮影された地球',credit:'NASA / Apollo 17 crew',license:'Public Domain',source:'https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg'},
+ '原子の世界をのぞく':{heading:'雲箱で観察した粒子の飛跡',caption:'荷電粒子が通過した跡を可視化した雲箱の写真。目に見えない粒子の存在を実験で捉えます。',src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Particle_Tracks_in_AWAN_Expansion_Cloud_Chamber.jpg/960px-Particle_Tracks_in_AWAN_Expansion_Cloud_Chamber.jpg',alt:'雲箱に現れた粒子の飛跡',credit:'Kebuk awan',license:'CC BY-SA 4.0',source:'https://commons.wikimedia.org/wiki/File:Particle_Tracks_in_AWAN_Expansion_Cloud_Chamber.jpg'}
 };
 function renderLessonVisual(title){
- const host=document.getElementById('lesson-visual');
- if(!host)return;
  const v=lessonVisuals[title];
- host.replaceChildren();host.hidden=true;host.style.display='none';
- if(!v)return;
- const panel=document.createElement('section');panel.className='lesson-visual';
- const label=document.createElement('div');label.className='lesson-visual-label';label.textContent='FIELD PHOTOGRAPH / 実際の資料';
+ if(!v)return null;
+ const panel=document.createElement('figure');panel.className='lesson-visual';
+ const label=document.createElement('div');label.className='lesson-visual-label';label.textContent='VISUAL REFERENCE / 実際の資料';
  const heading=document.createElement('h3');heading.textContent=v.heading;
  const art=document.createElement('div');art.className='lesson-art';
- const img=document.createElement('img');img.src=v.src;img.alt=v.alt;img.loading='lazy';img.decoding='async';
- img.onerror=()=>{img.alt='画像を読み込めませんでした。出典ページから画像を確認できます。';img.style.display='none';};
- const caption=document.createElement('p');caption.className='visual-caption';caption.textContent=v.caption;
- const credit=document.createElement('p');credit.className='visual-credit';
- credit.textContent='画像：'+v.credit+' ／ '+v.license+'　';
- const link=document.createElement('a');link.href=v.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='出典・利用条件';
- credit.append(link);
- art.append(img);panel.append(label,heading,art,caption,credit);host.append(panel);
- host.hidden=false;host.style.display='block';
+ const img=document.createElement('img');img.src=v.src;img.alt=v.alt;img.loading='eager';img.decoding='async';
+ img.onerror=()=>{img.remove();const fallback=document.createElement('p');fallback.className='visual-caption';fallback.textContent='画像を読み込めません。';art.append(fallback);};
+ const caption=document.createElement('figcaption');caption.className='visual-caption';caption.textContent=v.caption;
+ const credit=document.createElement('p');credit.className='visual-credit';credit.textContent='画像：'+v.credit+' ／ '+v.license+'　';
+ const link=document.createElement('a');link.href=v.source;link.target='_blank';link.rel='noopener noreferrer';link.textContent='出典・利用条件';credit.append(link);
+ art.append(img);panel.append(label,heading,art,caption,credit);return panel;
 }
 function openLesson(title){
  const d=lessonData[title]; if(!d){return;}
@@ -312,12 +250,11 @@ function openLesson(title){
  document.getElementById('lesson-byline').textContent=d.category+'　・　約8分';
  document.getElementById('lesson-lead').textContent=d.lead;
  const host=document.getElementById('lesson-content');host.innerHTML='';
- renderLessonVisual(title);
- const visualHost=document.getElementById('lesson-visual');
+ const visual=renderLessonVisual(title);
  d.sections.forEach((s,i)=>{
    const h=document.createElement('h2');h.textContent=s[0];
    const p=document.createElement('p');p.textContent=s[1];host.append(h,p);
-   if(i===1 && visualHost && visualHost.firstChild) host.append(visualHost);
+   if(i===1 && visual) host.append(visual);
  });
  const note=document.createElement('div');note.className='lesson-note';note.textContent='覚えておきたいこと｜'+d.note;host.append(note);
  const quizHost=document.getElementById('quiz-options');quizHost.innerHTML='';
