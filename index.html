@@ -250,7 +250,12 @@ function openLesson(title){
  document.getElementById('lesson-lead').textContent=d.lead;
  const host=document.getElementById('lesson-content');host.innerHTML='';
  renderLessonVisual(title);
- d.sections.forEach(s=>{const h=document.createElement('h2');h.textContent=s[0];const p=document.createElement('p');p.textContent=s[1];host.append(h,p);});
+ const visualHost=document.getElementById('lesson-visual');
+ d.sections.forEach((s,i)=>{
+   const h=document.createElement('h2');h.textContent=s[0];
+   const p=document.createElement('p');p.textContent=s[1];host.append(h,p);
+   if(i===1 && visualHost && visualHost.firstChild) host.append(visualHost);
+ });
  const note=document.createElement('div');note.className='lesson-note';note.textContent='覚えておきたいこと｜'+d.note;host.append(note);
  const quizHost=document.getElementById('quiz-options');quizHost.innerHTML='';
  document.getElementById('quiz-question').textContent='全5問｜各問に回答して、解説を確認しましょう。';
