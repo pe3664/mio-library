@@ -249,6 +249,31 @@ function goHome(button){setActive(button);showAll();window.scrollTo({top:0,behav
 function goShelves(button){setActive(button);document.getElementById('shelves').scrollIntoView({behavior:'smooth'});}
 function showFavorites(button){setActive(button);document.getElementById('list-title').textContent='お気に入り';document.getElementById('empty').hidden=false;document.getElementById('empty').textContent='お気に入り機能は次の実装で追加します。';document.querySelectorAll('.book').forEach(x=>x.hidden=true);document.getElementById('lectures').scrollIntoView({behavior:'smooth'});}
 function showRecord(button){setActive(button);document.getElementById('list-title').textContent='学習記録';document.getElementById('empty').hidden=false;document.getElementById('empty').textContent='学習記録機能は次の実装で追加します。';document.querySelectorAll('.book').forEach(x=>x.hidden=true);document.getElementById('lectures').scrollIntoView({behavior:'smooth'});}
+
+/* iOS Safari fallback: expose handlers explicitly and delegate taps. */
+window.openLesson=openLesson; window.closeLesson=closeLesson;
+window.filterCategory=filterCategory; window.showAll=showAll;
+window.goHome=goHome; window.goShelves=goShelves;
+window.showFavorites=showFavorites; window.showRecord=showRecord;
+document.addEventListener('click',function(event){
+ const el=event.target.closest('button,.book'); if(!el)return;
+ if(el.classList.contains('read-btn')){event.preventDefault();openLesson('電気の正体を探る');return;}
+ if(el.classList.contains('lesson-back')){event.preventDefault();closeLesson();return;}
+ if(el.classList.contains('book')){
+  const title=el.querySelector('.book-title')?.textContent?.trim();
+  if(title){event.preventDefault();openLesson(title);}return;
+ }
+ if(el.classList.contains('category')){
+  const label=el.querySelector('.name')?.textContent?.trim();
+  const map={'歴史・文明':'歴史・文明','自然科学':'化学・自然科学','地理・地政学':'地理・地政学','運動生理学':'運動生理学','栄養学':'栄養学','哲学・心理':'哲学・心理学','文学・芸術':'文学・芸術'};
+  if(map[label]){event.preventDefault();filterCategory(map[label],el);}return;
+ }
+ if(el.classList.contains('nav-item')){
+  event.preventDefault();const label=el.textContent.trim();
+  if(label.includes('ホーム'))goHome(el);else if(label.includes('書架'))goShelves(el);
+  else if(label.includes('お気に入り'))showFavorites(el);else if(label.includes('学習記録'))showRecord(el);
+ }
+});
 </script>
 </body>
 </html>
